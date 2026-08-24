@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>OracleGateway.SqlClr</AssemblyName>
+    <RootNamespace>OracleGateway.SqlClr</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>1591</NoWarn>
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!--
+    Não há PackageReference de runtime. System, System.Core e System.Data fazem
+    parte do .NET Framework hospedado pelo SQL Server e não devem ser fundidos.
+    Portanto, OracleGateway.SqlClr.dll já é o único artefato implantável.
+  -->
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+  </ItemGroup>
+
+  <Target Name="CreateSingleDllArtifact" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <MakeDir Directories="$(MSBuildProjectDirectory)\artifacts" />
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFiles="$(MSBuildProjectDirectory)\artifacts\OracleGateway.SqlClr.dll" />
+    <Message Text="DLL SQLCLR única: $(MSBuildProjectDirectory)\artifacts\OracleGateway.SqlClr.dll" Importance="High" />
+  </Target>
+</Project>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="OracleGateway.Backend/OracleGateway.Backend.csproj" Id="8bea8723-129d-450f-b822-2060c2141b03" />
+  <Project Path="OracleGateway.SqlClr/OracleGateway.SqlClr.csproj" Id="808192b5-18f8-4e64-a07b-1b0d425be07d" />
+</Solution>
